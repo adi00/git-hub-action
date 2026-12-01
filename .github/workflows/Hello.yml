@@ -1,0 +1,11 @@
+name: Hello World
+  on :
+   push:
+     branches:
+       -main
+  job:
+    Hello-job:
+      runs-on: ubuntu-latest
+    step:
+     -name: Echo text
+      run: echo "Hello, world!"
