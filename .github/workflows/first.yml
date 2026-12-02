@@ -42,20 +42,30 @@ on:
 #         runs-on:   ubuntu-latest
 #         steps: 
 #          - run: echo "Building"  
+# jobs:
+#     test:
+#         runs-on: ubuntu-latest
+#         steps:
+#            - run : echo "Testing application"
+#     build:
+#          needs: test
+#          runs-on: ubuntu-latest
+#          steps:
+#            - run : echo "Building application"
+#     deploy:
+#         needs:  build    
+#         runs-on: ubuntu-latest
+#         steps:
+#             - run: echo "Deploying application"
+env:
+  APP_NAME: devops-dashboard
+  ENVIRONMENT: production
 jobs:
-    test:
-        runs-on: ubuntu-latest
-        steps:
-           - run : echo "Testing application"
-    build:
-         needs: test
-         runs-on: ubuntu-latest
-         steps:
-           - run : echo "Building application"
-    deploy:
-        needs:  build    
-        runs-on: ubuntu-latest
-        steps:
-            - run: echo "Deploying application"
-
+   build:
+     runs-on: ubuntu-latest
+     steps:
+        - name: Display
+          run: |
+             echo "$APP_NAME" 
+             echo "$ENVIRONMENT"   
 
