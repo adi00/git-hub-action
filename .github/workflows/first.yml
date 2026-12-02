@@ -8,18 +8,32 @@ on:
             - feature/**
 
     workflow_dispatch:
+# jobs:
+#     first-job:
+#         name: My First Job
+#         runs-on: ubuntu-latest
+#         steps:
+#             - name: Checkout Code
+#               uses: actions/checkout@v4
+#             - name: Show Linux Version
+#               run: uname -a
+#             - name: Show Current Directory
+#               run: pwd
+#             - name: Show file
+#               run: ls -la
+#             - name: Print Message output
+#               run: echo "GitHub Actions is working"   
 jobs:
-    first-job:
-        name: My First Job
+    test:
         runs-on: ubuntu-latest
         steps:
-            - name: Checkout Code
-              uses: actions/checkout@v4
-            - name: Show Linux Version
-              run: uname -a
-            - name: Show Current Directory
-              run: pwd
-            - name: Show file
-              run: ls -la
-            - name: Print Message output
-              run: echo "GitHub Actions is working"   
+         - run : echo "Testing"
+    security:
+        runs-on: ubuntu-latest
+        steps:
+          - run: echo "Security scanning"
+    build:
+        runs-on:   ubuntu-latest
+        steps: 
+         - run: echo "Building"  
+
