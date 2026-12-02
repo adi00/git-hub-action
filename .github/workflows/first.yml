@@ -84,6 +84,6 @@ jobs:
      runs-on: ubuntu-latest
      steps:
       - name: Production Deployment
-        if: github.ref == 'refs/heads/main'
-        run: echo "Deploy production"
+        if: github.ref == 'refs/heads/feature/add-subtraction'
+        run: echo "Deploy to feature"
 
