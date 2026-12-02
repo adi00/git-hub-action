@@ -29,12 +29,14 @@ jobs:
         steps:
          - name: Run test
            run : echo "Testing"
-         - name: Intentionally Fail
-           run : exit 1
+        #  - name: Intentionally Fail
+        #    run : exit 1
     security:
         runs-on: ubuntu-latest
         steps:
           - run: echo "Security scanning"
+          - name: Intentionally Fail
+            run : exit 1
     build:
         runs-on:   ubuntu-latest
         steps: 
