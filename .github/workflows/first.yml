@@ -22,23 +22,40 @@ on:
 #             - name: Show file
 #               run: ls -la
 #             - name: Print Message output
-#               run: echo "GitHub Actions is working"   
+#               run: echo "GitHub Actions is working" 
+# Parallel jobs:  
+# jobs:
+#     test:
+#         runs-on: ubuntu-latest
+#         steps:
+#          - name: Run test
+#            run : echo "Testing"
+#         #  - name: Intentionally Fail
+#         #    run : exit 1
+#     security:
+#         runs-on: ubuntu-latest
+#         steps:
+#           - run: echo "Security scanning"
+#           - name: Intentionally Fail
+#             run : exit 1
+#     build:
+#         runs-on:   ubuntu-latest
+#         steps: 
+#          - run: echo "Building"  
 jobs:
     test:
         runs-on: ubuntu-latest
         steps:
-         - name: Run test
-           run : echo "Testing"
-        #  - name: Intentionally Fail
-        #    run : exit 1
-    security:
+           - run : echo "Testing application"
+    build:
+         needs: test
+         runs-on: ubuntu-latest
+         steps:
+           - run : echo "Building application"
+    deploy:
+        needs:  build    
         runs-on: ubuntu-latest
         steps:
-          - run: echo "Security scanning"
-          - name: Intentionally Fail
-            run : exit 1
-    build:
-        runs-on:   ubuntu-latest
-        steps: 
-         - run: echo "Building"  
+            - run: echo "Deploying application"
+
 
