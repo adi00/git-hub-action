@@ -27,7 +27,10 @@ jobs:
     test:
         runs-on: ubuntu-latest
         steps:
-         - run : echo "Testing"
+         - name: Run test
+           run : echo "Testing"
+         - name: Intentionally Fail
+           run : exit 1
     security:
         runs-on: ubuntu-latest
         steps:
