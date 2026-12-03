@@ -86,17 +86,30 @@ on:
 #       - name: Production Deployment
 #         if: github.ref == 'refs/heads/feature/add-subtraction'
 #         run: echo "Deploy to feature"
+# jobs:
+#     test:
+#        runs-on: ubuntu-latest
+#        strategy:
+#         matrix:
+#          node-verion: [20, 22, 24] 
+#        steps:
+#          - uses: actions/checkout@v4 
+         
+#          - uses: actions/setup-node@v4
+#            with:
+#             node-version: ${{ matrix.node-version }}
+#          - run : node --version
 jobs:
     test:
-       runs-on: ubuntu-latest
-       strategy:
-        matrix:
-         node-verion: [20, 22, 24] 
-       steps:
-         - uses: actions/checkout@v4 
-         
-         - uses: actions/setup-node@v4
-           with:
-            node-version: ${{ matrix.node-version }}
-         - run : node --version   
-         
+        runs-on: ubuntu-latest
+        strategy:
+          matrix:  
+           nodejs-verion: [20, 22, 24] 
+           os-system: [ubuntu-latest, windows-latest]
+           exclded:
+            - nodejs-verion: 18
+            - os-system: ubuntu-latest
+        steps:
+          - name : Show Version
+            run: echo "Testing Node ${{ matrix.node-version }}"
+                
