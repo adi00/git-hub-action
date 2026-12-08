@@ -24,7 +24,14 @@ jobs:
           - name: Install Dependencies
             run: npm ci
           - name: Run Tests
-            run : npm test   
+            run : npm test
+          - name: Check npm cache
+            run: | 
+                echo "NPM Cache Location:"
+                npm config get cache
+
+                echo "NPM Cache Files:"
+                npm cache ls | head -20
 
 
               
