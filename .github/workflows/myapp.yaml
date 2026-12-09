@@ -3,7 +3,7 @@ name: Docker CI CD Pipeline
 
 on:
   push:
-    branches: [main]
+    branches: [main,feature/**]
 
 jobs:
   docker-build:
