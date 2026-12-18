@@ -1,7 +1,12 @@
-function greet() {
-    return "Hello from GitHub Actions!";
+function add(a, b) {
+    return a + b;
 }
 
-console.log(greet());
+function multiply(a, b) {
+    return a * b;
+}
 
-module.exports = greet;
+module.exports = {
+    add,
+    multiply
+};
